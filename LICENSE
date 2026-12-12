@@ -1,0 +1,60 @@
+Licence terms for this repository
+
+Copyright (c) 2026 Babatope Afolabi · WPWakanda LLC d/b/a Aevov Corporation.
+ORCID 0009-0002-9146-2587. Designation 2026-12-12, version 1.0.
+
+This repository distinguishes three classes of material: the documents, the generator that
+derives them, and the mechanisms they describe. The first two carry a licence, the third
+does not. Read each section before reusing anything.
+
+1. DOCUMENTS — CC BY 4.0
+
+The prose, tables and diagrams in README.md, EMISSION.md, SUPERSEDED.md, CITATION.bib,
+paper/ and figures/ are licensed under the Creative Commons Attribution 4.0 International
+licence. The canonical text is at
+https://creativecommons.org/licenses/by/4.0/legalcode and the human-readable summary at
+https://creativecommons.org/licenses/by/4.0/deed.en
+
+You may copy, redistribute, adapt and build commercially on these documents on one
+condition: attribution. Credit as
+
+    Babatope Afolabi, "AevCoin on WaterChain: the Native Credential of the Resonance Age",
+    Aevov / WPWakanda LLC, 2026. ORCID 0009-0002-9146-2587.
+
+and link to this repository. Where a quotation here is attributed to a third party, that
+party's own terms continue to apply to the quoted span.
+
+2. GENERATOR AND CHECKS — CC BY 4.0
+
+make_repo.py, check_repo.py and src/ are the record's derivation: they turn the constants
+in src/facts.json into every published sentence. They carry the same licence as the
+documents, so a reader can rerun them and compare bytes. They are published to make the
+figures checkable, not as reference code for a ledger.
+
+3. MECHANISMS — NOT LICENSED BY THIS REPOSITORY
+
+Nothing here grants any right to the executable material the documents describe. That
+includes the consensus handshake, the Odù coordinate assignment, the routing layer, the
+genesis state, the validator selection mechanism behind the ledger, and every
+implementation detail of a running WaterChain node.
+
+Those are trade secrets of WPWakanda LLC d/b/a Aevov Corporation. They are not published here or
+elsewhere in this account, and are available only under a written agreement. Contact:
+https://github.com/aevov
+
+4. PRIOR ART
+
+The designation, the emission arithmetic, the identity table and the superseded-identity
+record in this repository are published as prior art. Publication here is not a grant of
+licence and not a waiver of any claim. Any party implementing the credential described in
+these documents is asked to cite it.
+
+5. NO WARRANTY
+
+The documents are provided as they are, without warranty of any kind, express or implied,
+to the extent permitted by applicable law. The statements about other parties' use of
+the names WaterChain, AevCoin and AEV are this author's reading
+of those parties' own published material. They are not claims about undisclosed
+internals, and they are not statements about the quality, accuracy or commercial value
+of the systems named. This repository states no price, makes no offering, and contains no
+projection of value.

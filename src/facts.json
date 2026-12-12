@@ -1,0 +1,556 @@
+{
+  "designation": {
+    "date_utc": "2026-12-12",
+    "version": "1.0",
+    "author": "Babatope Afolabi",
+    "orcid": "0009-0002-9146-2587",
+    "holder": "WPWakanda LLC d/b/a Aevov Corporation",
+    "license": "CC BY 4.0",
+    "title": "AevCoin on WaterChain: the Native Credential of the Resonance Age",
+    "repo": "aevov/aevcoin",
+    "space": "wpwakanda/aevcoin"
+  },
+  "canonical": {
+    "name": "AevCoin",
+    "symbol": "AEV",
+    "decimals": 6,
+    "cap_aev": 21000000,
+    "consensus": "Proof-of-Coherence",
+    "consensus_short": "PoC",
+    "block_seconds": 6,
+    "epoch_blocks": 100800,
+    "epoch_pool_aev": 50000,
+    "halving_epochs": 210,
+    "address_bytes": 20,
+    "record_layer": "BIP-340 Schnorr over secp256k1 with an ML-DSA-65 post-quantum half",
+    "record_layer_basis": "public in quantum-lattice-cryptography, named in the AUF README",
+    "public_floor": "2025-11-20T08:13:19Z",
+    "public_floor_commit": "9d5a0119",
+    "odu_coordinates": 256,
+    "odu_major_figures": 16,
+    "odu_compound_figures": 16,
+    "sig_a": "BIP-340 Schnorr",
+    "sig_b": "ML-DSA-65"
+  },
+  "floors": {
+    "name_and_ticker": "2025-11-20T08:13:19Z",
+    "name_commit": "9d5a0119",
+    "brand_archive": "2025-01-12",
+    "consensus_code": "2025-11-20T08:02:10Z",
+    "waterchain_rename": "2025-12-02T09:49:02Z"
+  },
+  "provenance": [
+    {
+      "date": "2025-01-12",
+      "surface": "aevov.com",
+      "url": "",
+      "detail": "first archived capture, Wayback CDX 20250112072820",
+      "establishes": "brand continuity for the credential"
+    },
+    {
+      "date": "2025-11-20T08:02:10Z",
+      "surface": "aev-dev",
+      "url": "aev_dev",
+      "detail": "commit 5d87e73 adds aevovop/internal/consensus/",
+      "establishes": "producer selection ordered by measured standing, in code"
+    },
+    {
+      "date": "2025-11-20T08:13:19Z",
+      "surface": "aev-dev",
+      "url": "aev_dev",
+      "detail": "commit 9d5a0119 adds the rewards and WaterChain subsystem",
+      "establishes": "earliest dated public use of the name with the ticker AEV"
+    },
+    {
+      "date": "2025-12-02T09:18:20Z",
+      "surface": "Aevov-Web3",
+      "url": "aevov_web3",
+      "detail": "first commit of AEVOV-WEB4-ARCHITECTURE-PAPER.md",
+      "establishes": "the 1,000,000,000 and 18-decimal identity superseded in section 13, and the block structure cited in section 3"
+    },
+    {
+      "date": "2025-12-02T09:49:02Z",
+      "surface": "aev-dev",
+      "url": "aev_dev",
+      "detail": "commit 3a198318 renames blockchain to WaterChain across the tree",
+      "establishes": "the dated public entry of the ledger name"
+    },
+    {
+      "date": "2026-05-19T09:11:30Z",
+      "surface": "Afolabi-LBM-170B-Lattice",
+      "url": "lbm170b",
+      "detail": "repository created",
+      "establishes": "lattice substrate claims predating the token designation"
+    },
+    {
+      "date": "2026-06-04T20:43:04Z",
+      "surface": "auf-papers",
+      "url": "auf_papers",
+      "detail": "commit bdaa4c5 uploads Cultural_Structural_Resonance.pdf",
+      "establishes": "the CSR archive whose timestamp claim section 10 depends on"
+    },
+    {
+      "date": "2026-12-06T21:46:48Z",
+      "surface": "quantum-lattice-cryptography",
+      "url": "qnc",
+      "detail": "repository created",
+      "establishes": "the public home of the record layer named in section 12"
+    }
+  ],
+  "superseded": [
+    {
+      "id": "WEB4-2025-12-02",
+      "surface": "aevov/Aevov-Web3, AEVOV-WEB4-ARCHITECTURE-PAPER.md §5.1",
+      "public_date": "2025-12-02",
+      "symbol": "AEV",
+      "supply": "1,000,000,000 AEV fixed",
+      "decimals": "18",
+      "consensus": "Proof-of-Contribution (PoC)",
+      "status": "superseded on supply, decimals, block interval (10 s there, 6 s here) and consensus name; the §8.2 block structure is retained as prior art"
+    },
+    {
+      "id": "REWARDS-2025-11-20",
+      "surface": "aevov/aev-dev, aevovop/REWARDS_WATERCHAIN.md:64-68",
+      "public_date": "2025-11-20",
+      "symbol": "AEV",
+      "supply": "determined by reward distribution and inflationary",
+      "decimals": "8",
+      "consensus": "not named",
+      "status": "superseded on supply model and decimals; the multiplier, band, fee, lock and cooldown tables there remain the reference configuration of the credential calculator"
+    },
+    {
+      "id": "AUF-ECOLOGY",
+      "surface": "aevov/afolabi-unified-framework, RESONANT_ECONOMY.md:67-90",
+      "public_date": "2026",
+      "symbol": "AEVCoin",
+      "supply": "anti-inflationary, coherence is conserved",
+      "decimals": "not stated",
+      "consensus": "Proof-of-coherence",
+      "status": "retained as the governing economic model; the mint and burn conditions there are adopted in section 4, and the spelling AEVCoin is retired in favour of AevCoin"
+    },
+    {
+      "id": "DRAFT-AVC",
+      "surface": "an internal working draft of the estate whitepaper, ecosystem currency line",
+      "public_date": "2026",
+      "symbol": "AVC",
+      "supply": "not stated",
+      "decimals": "not stated",
+      "consensus": "not named",
+      "status": "withdrawn; AVC is not a second currency, it was a ticker variant of AevCoin in a draft that was never published"
+    }
+  ],
+  "collisions": [
+    {
+      "name": "WaterChain",
+      "party": "OriginClear WaterChain, a United States water-utility ledger project, token WAT",
+      "earliest_read": "2018-02-02",
+      "read": "Wayback CDX capture 20180202144417 for waterchain.io, HTTP 200",
+      "consequence": "Priority is claimed on the Proof-of-Coherence pairing and on the block-hash-as-Odù-Seed property, not on the word WaterChain."
+    },
+    {
+      "name": "AevCoin",
+      "party": "aevcoin.com, reported as a scam by four third-party trackers",
+      "earliest_read": "2021-11-24",
+      "read": "Wayback CDX capture 20211124184853 for aevcoin.com, HTTP 404",
+      "consequence": "This document states the canonical identity with its owner, ORCID and repository so that searches for the name resolve to the estate and to the dated designation."
+    },
+    {
+      "name": "AEV",
+      "party": "Aboitiz Equity Ventures, a Philippine listed equity",
+      "earliest_read": "not established",
+      "read": "tradersunion.com quote page",
+      "consequence": "The ticker is used only in a cryptographic-currency context, which is the context in which the estate publishes."
+    },
+    {
+      "name": "aevov.com",
+      "party": "this estate",
+      "earliest_read": "2025-01-12",
+      "read": "Wayback CDX capture 20250112072820",
+      "consequence": "Brand continuity for the credential."
+    },
+    {
+      "name": "AevCoin with ticker AEV, public",
+      "party": "this estate",
+      "earliest_read": "2025-11-20T08:13:19Z",
+      "read": "aevov/aev-dev commit 9d5a01190d4b48ca17412b6c73997ae648df875b",
+      "consequence": "The dated public floor for the name and ticker; the WaterChain word in the same file enters one commit later in the document set and is renamed across the tree on 2025-12-02."
+    }
+  ],
+  "links": {
+    "auf_papers_csr_pdf": "https://github.com/aevov/auf-papers/blob/master/Cultural_Structural_Resonance.pdf",
+    "auf_papers": "https://github.com/aevov/auf-papers",
+    "acl30": "https://github.com/aevov/acl-3.0",
+    "quantum_web_standards": "https://github.com/aevov/quantum-web-standards",
+    "quantum_internet": "https://github.com/aevov/quantum-internet",
+    "qnc": "https://github.com/aevov/quantum-lattice-cryptography",
+    "bitcoin_node": "https://github.com/aevov/bitcoin-node",
+    "unified_framework": "https://github.com/aevov/afolabi-unified-framework",
+    "philosophy": "https://github.com/aevov/philosophy-of-intelligence",
+    "aev_dev": "https://github.com/aevov/aev-dev",
+    "aevov_web3": "https://github.com/aevov/Aevov-Web3",
+    "lbm170b": "https://github.com/aevov/Afolabi-LBM-170B-Lattice",
+    "resonant_economy": "https://github.com/aevov/afolabi-unified-framework/blob/master/RESONANT_ECONOMY.md",
+    "rewards_doc": "https://github.com/aevov/aev-dev/blob/main/aevovop/REWARDS_WATERCHAIN.md",
+    "web4_paper": "https://github.com/aevov/Aevov-Web3/blob/master/AEVOV-WEB4-ARCHITECTURE-PAPER.md",
+    "aevcoin_repo": "https://github.com/aevov/aevcoin",
+    "aevcoin_space": "https://huggingface.co/spaces/wpwakanda/aevcoin",
+    "laws_space": "https://huggingface.co/spaces/wpwakanda/laws-of-sentience",
+    "auf_library_space": "https://huggingface.co/spaces/wpwakanda/auf-library",
+    "typesafety_space": "https://huggingface.co/spaces/wpwakanda/quantum-typesafety",
+    "aevov_site": "https://huggingface.co/spaces/wpwakanda/aevov-site",
+    "doi_qmt": "https://doi.org/10.5281/zenodo.18407686",
+    "doi_resonance": "https://doi.org/10.5281/zenodo.18913463",
+    "doi_sentience": "https://doi.org/10.5281/zenodo.19226422",
+    "doi_bloom_xai": "https://doi.org/10.5281/zenodo.19244983",
+    "orcid": "https://orcid.org/0009-0002-9146-2587"
+  },
+  "implemented": [
+    {
+      "claim": "Wallet, transaction and staking records exist as code, with balances, lock periods, slashing parameters and a transfer fee",
+      "verdict": "implemented",
+      "evidence": "2,357 lines of Go across aevov/aev-dev aevovop/internal/rewards/ and internal/handlers/rewards_handlers.go; wallet fields at types.go:83-86, fee, lock and slash defaults at calculator.go:64-70"
+    },
+    {
+      "claim": "Addresses are derived from a public key",
+      "verdict": "implemented",
+      "evidence": "wallet_manager.go:296-298 returns the string AEV followed by the first 40 hexadecimal characters of SHA-256 over the public-key text, which matches the 20-byte width in section 2"
+    },
+    {
+      "claim": "Balances are held as 64-bit floating-point numbers",
+      "verdict": "implemented, and a defect against this designation",
+      "evidence": "Balance, LockedBalance and StakedBalance are float64 (types.go:83-85) and every amount field in the reward types is float64 (types.go:48, 66, 71, 97-104, 133-153); no decimals field exists in the Go types"
+    },
+    {
+      "claim": "A transaction is authorised by a signature that other nodes verify",
+      "verdict": "absent",
+      "evidence": "transaction_manager.go:282-293 hashes the transaction's own fields into tx.Hash; the stored signature column is never read back, and searching the Go tree for ecdsa, schnorr or secp256 returns nothing"
+    },
+    {
+      "claim": "Block producers are selected by measured standing rather than by stake or hash power",
+      "verdict": "implemented at prototype depth",
+      "evidence": "consensus/engine.go:277-297 selects validators from online nodes ordered by reputation score, with a minimum of 3 and a maximum of 21 validators (engine.go:36-37); first commit 5d87e73, 2025-11-20T08:02:10Z"
+    },
+    {
+      "claim": "A vote in that engine is cryptographically attributable to a validator",
+      "verdict": "absent",
+      "evidence": "engine.go:328-333 builds the vote signature as SHA-256 over a formatted string that includes a wall-clock reading, so anyone holding those four inputs can recompute it; it authenticates nothing"
+    },
+    {
+      "claim": "WaterChain runs as a chain with blocks, mining and finality",
+      "verdict": "absent",
+      "evidence": "the strings blockchain, waterchain, block hash, merkle, mine, validator and consensus do not occur in aevovop/internal/rewards/; aevovop/REWARDS_WATERCHAIN.md:5 states WaterChain integration is pending while :7 states the phase is fully implemented, and aevov/Aevov-Web3 AEVOV-WEB4-ARCHITECTURE-PAPER.md:91 states token accounting exists but no waterchain, no wallets, no consensus"
+    },
+    {
+      "claim": "WaterChain is a defined protocol with a public specification",
+      "verdict": "specified in this document",
+      "evidence": "the name entered the estate as a substitution for blockchain in aev-dev commit 3a198318df124f4babbd57dc5f045931311b7f27 on 2025-12-02T09:49:02Z, and no estate document published before this one defines it"
+    }
+  ],
+  "reference_config": {
+    "repo": "aevov/aev-dev",
+    "path": "aevovop/internal/rewards/calculator.go",
+    "lines": "50-72",
+    "rows": [
+      [
+        "Base reward, validation",
+        "10.0",
+        "calculator.go:36"
+      ],
+      [
+        "Base reward, pattern submission",
+        "5.0",
+        "calculator.go:37"
+      ],
+      [
+        "Base reward, storage provision",
+        "2.0",
+        "calculator.go:38"
+      ],
+      [
+        "Base reward, inference execution",
+        "1.0",
+        "calculator.go:39"
+      ],
+      [
+        "Base reward, uptime",
+        "0.5",
+        "calculator.go:40"
+      ],
+      [
+        "Base reward, referral",
+        "20.0",
+        "calculator.go:41"
+      ],
+      [
+        "Reputation band 0-39",
+        "0.5x",
+        "calculator.go:45"
+      ],
+      [
+        "Reputation band 40-79",
+        "1.0x",
+        "calculator.go:46"
+      ],
+      [
+        "Reputation band 80-100",
+        "1.5x",
+        "calculator.go:47"
+      ],
+      [
+        "Quality low / medium / high",
+        "0.7x / 1.0x / 1.3x",
+        "calculator.go:50-52"
+      ],
+      [
+        "Minimum stake",
+        "100.0",
+        "calculator.go:54"
+      ],
+      [
+        "Minimum reputation",
+        "30.0",
+        "calculator.go:55"
+      ],
+      [
+        "Cooldown, pattern submission",
+        "3,600 s",
+        "calculator.go:58"
+      ],
+      [
+        "Cooldown, storage provision",
+        "86,400 s",
+        "calculator.go:59"
+      ],
+      [
+        "Cooldown, uptime",
+        "86,400 s",
+        "calculator.go:61"
+      ],
+      [
+        "Transfer fee",
+        "1 percent",
+        "calculator.go:64, transaction_manager.go:204-215"
+      ],
+      [
+        "Minimum transfer fee",
+        "0.1",
+        "calculator.go:65"
+      ],
+      [
+        "Stake lock range",
+        "7 to 365 days",
+        "calculator.go:66-67"
+      ],
+      [
+        "Early-unstake penalty",
+        "10 percent",
+        "calculator.go:68"
+      ],
+      [
+        "Slashing ceiling",
+        "50 percent",
+        "calculator.go:70"
+      ]
+    ]
+  },
+  "auf_economy": {
+    "mint_formula": "AEV_minted = base_rate × 𝕄_contribution × complexity_factor × duration",
+    "mint_conditions": [
+      "a manifestation succeeds with 𝕄 above 0.8 at completion",
+      "participation increased collective stability",
+      "the rendered object persists beyond handover"
+    ],
+    "burn_conditions": [
+      "a manifestation fails through dissonant intent",
+      "participation destabilised the mesh",
+      "intentional harm detected by consensus"
+    ],
+    "anchor_file": "RESONANT_ECONOMY.md",
+    "anchor_lines": "69-90"
+  },
+  "web4_prior_block": {
+    "file": "AEVOV-WEB4-ARCHITECTURE-PAPER.md",
+    "section": "§8.2",
+    "first_commit": "2025-12-02T09:18:20Z",
+    "block_seconds": 10,
+    "finality_blocks": 6,
+    "shape": "gives a WaterChain block header carrying a Contribution Score field, a 20-byte producer address and a list of contribution proofs typed Storage, Compute or Bandwidth, with a 10-second block time and finality at 6 blocks"
+  },
+  "btc": {
+    "shared": [
+      "21,000,000 supply cap",
+      "halving geometry",
+      "a fixed block interval",
+      "a base subsidy that halves"
+    ],
+    "different": [
+      "the unit of work that earns the subsidy is a coherence contribution verified by the mesh, not a hash prefix",
+      "the epoch is 100,800 blocks at 6 seconds, so one epoch is 604,800 seconds, and the halving period is 210 epochs",
+      "a block hash is simultaneously an Odù Seed address in a 256-coordinate space, so the ledger is an index and not only a settlement record",
+      "the record layer is BIP-340 Schnorr over secp256k1 paired with ML-DSA-65, so a record is verifiable after the quantum transition",
+      "there is no peg, no wrapper and no redemption against Bitcoin"
+    ],
+    "critique": "Proof of Work prices security in energy that leaves no state behind. Proof of Stake prices security in idle capital. Proof of Coherence prices security in measurable contribution to a field that retains the contribution as reputation."
+  },
+  "selector": {
+    "repo": "aevov/aev-dev",
+    "path": "aevovop/internal/consensus/engine.go",
+    "config_anchor": "engine.go:34-42",
+    "select_anchor": "engine.go:277-297",
+    "sort_field": "-reputation_score",
+    "floor": 3,
+    "ceiling": 21,
+    "quorum": 0.66,
+    "first_commit": "2025-11-20T08:02:10Z"
+  },
+  "reputation_classes": [
+    {
+      "class": "Anchor",
+      "range": "0.95-1.00",
+      "standing": "holds phase-lock authority",
+      "band": "80-100"
+    },
+    {
+      "class": "Resonator",
+      "range": "0.80-0.95",
+      "standing": "multi-jurisdictional standing",
+      "band": "80-100"
+    },
+    {
+      "class": "Contributor",
+      "range": "0.50-0.80",
+      "standing": "participates locally",
+      "band": "40-79"
+    },
+    {
+      "class": "Observer",
+      "range": "0.20-0.50",
+      "standing": "reads without producing",
+      "band": "0-39"
+    },
+    {
+      "class": "Decoupled",
+      "range": "below 0.20",
+      "standing": "excluded from collective operations",
+      "band": "0-39"
+    }
+  ],
+  "csr": {
+    "languages_documented": 8324,
+    "languages_in_use": 7000,
+    "languages_endangered": 2500,
+    "tier_count": 5,
+    "tier1_seeds": 150,
+    "anchor": "its §4 priority-tier table"
+  },
+  "framework": {
+    "resonance_age_from": 2026,
+    "resonance_age_to": 2028,
+    "wave_low": 4,
+    "wave_high": 5,
+    "planes": 3,
+    "sentience_conditions": 4
+  },
+  "references": [
+    {
+      "group": "Published records",
+      "label": "Quantum Mirror Theory",
+      "url": "doi_qmt"
+    },
+    {
+      "group": "Published records",
+      "label": "Resonance Physics",
+      "url": "doi_resonance"
+    },
+    {
+      "group": "Published records",
+      "label": "Sentience Physics",
+      "url": "doi_sentience"
+    },
+    {
+      "group": "Published records",
+      "label": "BLOOM XAI",
+      "url": "doi_bloom_xai"
+    },
+    {
+      "group": "Framework repositories",
+      "label": "auf-papers",
+      "url": "auf_papers"
+    },
+    {
+      "group": "Framework repositories",
+      "label": "afolabi-unified-framework",
+      "url": "unified_framework"
+    },
+    {
+      "group": "Framework repositories",
+      "label": "acl-3.0",
+      "url": "acl30"
+    },
+    {
+      "group": "Framework repositories",
+      "label": "quantum-web-standards",
+      "url": "quantum_web_standards"
+    },
+    {
+      "group": "Framework repositories",
+      "label": "quantum-internet",
+      "url": "quantum_internet"
+    },
+    {
+      "group": "Framework repositories",
+      "label": "quantum-lattice-cryptography",
+      "url": "qnc"
+    },
+    {
+      "group": "Framework repositories",
+      "label": "philosophy-of-intelligence",
+      "url": "philosophy"
+    },
+    {
+      "group": "Framework repositories",
+      "label": "bitcoin-node",
+      "url": "bitcoin_node"
+    },
+    {
+      "group": "Code read for this paper",
+      "label": "aev-dev",
+      "url": "aev_dev"
+    },
+    {
+      "group": "Code read for this paper",
+      "label": "Aevov-Web3",
+      "url": "aevov_web3"
+    },
+    {
+      "group": "Estate surfaces",
+      "label": "aevcoin on the Hub",
+      "url": "aevcoin_space"
+    },
+    {
+      "group": "Estate surfaces",
+      "label": "auf-library",
+      "url": "auf_library_space"
+    },
+    {
+      "group": "Estate surfaces",
+      "label": "laws-of-sentience",
+      "url": "laws_space"
+    },
+    {
+      "group": "Estate surfaces",
+      "label": "quantum-typesafety",
+      "url": "typesafety_space"
+    },
+    {
+      "group": "Estate surfaces",
+      "label": "aevov-site",
+      "url": "aevov_site"
+    },
+    {
+      "group": "Identity",
+      "label": "ORCID 0009-0002-9146-2587",
+      "url": "orcid"
+    }
+  ]
+}
