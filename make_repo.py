@@ -323,6 +323,22 @@ REPO_MIN_01 = REPO_MIN / 100.0
 FLOOR_CLASS = class_of(REPO_MIN_01)
 
 
+def article(value):
+    """The article a rendered sentence takes before an interpolated value.
+
+    A numeral is read by its first spoken digit, a word by its first letter, and an initialism by the name of
+    its first letter, which is why ML-DSA-65 takes "an" while BIP-340 and 256 take "a". Writing the article in
+    the template instead fixes it to whichever constant was in facts.json when the sentence was typed.
+    """
+    s = str(value).replace(",", "")
+    head = re.split(r"[-\s]", s)[0]
+    if head.isdigit():
+        return "an" if head in ("8", "11", "18") or (len(head) > 1 and head[0] == "8") else "a"
+    if head.isupper() and len(head) > 1:
+        return "an" if head[0] in "FHLMNRSX" else "a"
+    return "an" if head[:1].lower() in "aeiou" else "a"
+
+
 SCALARS = {
     "TITLE": D["title"],
     "AUTHOR": D["author"],
@@ -356,6 +372,7 @@ SCALARS = {
     "DIVISION_LINE": DIVISION_LINE,
     "DUST_LINE": DUST_LINE,
     "ODU_COORDINATES": str(C["odu_coordinates"]),
+    "A_ODU_COORD": article(C["odu_coordinates"]),
     "ODU_MAJOR": str(C["odu_major_figures"]),
     "ODU_COMPOUND": str(C["odu_compound_figures"]),
     "BTC_CRITIQUE": facts["btc"]["critique"],
@@ -398,6 +415,7 @@ SCALARS = {
     "CONSENSUS_SHORT": C["consensus_short"],
     "REPO_MIN_01": f"{REPO_MIN_01:.2f}",
     "FLOOR_CLASS": FLOOR_CLASS,
+    "A_FLOOR_CLASS": article(FLOOR_CLASS),
     "CONSENSUS_AUF": AUF_SUP["consensus"],
     "NAMING_COUNT": str(len({C["consensus"], WEB4_SUP["consensus"], AUF_SUP["consensus"]})),
     "SUPERSEDED_COUNT": str(len(facts["superseded"])),
@@ -415,6 +433,7 @@ SCALARS = {
     "CSR_TIERS": str(CSR["tier_count"]),
     "SIG_A": C["sig_a"],
     "SIG_B": C["sig_b"],
+    "A_SIG_B": article(C["sig_b"]),
     "RENAME_DATE": F["waterchain_rename"].split("T")[0],
     "REWARDS_DATE": REWARDS_SUP["public_date"],
 }

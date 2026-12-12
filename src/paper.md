@@ -51,8 +51,8 @@ first committed {{WEB4_COMMIT}}, which {{WEB4_SHAPE}}. That structure is adopted
 changes, the block interval and the address property of section 7. Section 11 records the prior
 art on the word from an unrelated party back to 2018, and states plainly that this estate claims
 no priority on the word. What is claimed here, and dated {{DATE}}, is the pairing: WaterChain as
-the record layer of a {{CONSENSUS}} lattice whose blocks are addresses in an
-{{ODU_COORDINATES}}-coordinate knowledge space.
+the record layer of a {{CONSENSUS}} lattice whose blocks are addresses in
+{{A_ODU_COORD}} {{ODU_COORDINATES}}-coordinate knowledge space.
 
 ## 4. AevCoin, the credential
 
@@ -156,7 +156,7 @@ and names {{CLASS_COUNT}} classes of standing on it:
 The published code scores the same quantity on a 0 to 100 scale and keeps {{BAND_COUNT}} reward
 bands, {{REPO_BAND_LOW}}, {{REPO_BAND_MID}} and {{REPO_BAND_TOP}} of the base reward, with an
 eligibility floor at {{REPO_MIN_REPUTATION}}. That floor is {{REPO_MIN_01}} on the scale above and
-falls inside the {{FLOOR_CLASS}} range, so a {{FLOOR_CLASS}} node below it is paid nothing and
+falls inside the {{FLOOR_CLASS}} range, so {{A_FLOOR_CLASS}} {{FLOOR_CLASS}} node below it is paid nothing and
 produces no block even though the classes name it a mesh participant. These bands are the
 eligibility rule for block production as well as the reputation rule for the mesh, so one
 measurement serves both purposes.
@@ -283,7 +283,7 @@ The estate's earliest dated public record of the name {{NAME}} with the ticker {
 {{FLOOR_NAME}}, at commit {{FLOOR_COMMIT}} in [aev-dev]({{L:aev_dev}}). The earliest dated public
 record of the brand domain is {{FLOOR_BRAND}}. The claim made here is not to the words. It is to this specific combination: a
 {{CONSENSUS}} ledger, a fixed {{CAP_AEV}}-unit credential with a {{HALVING_EPOCHS}}-epoch
-halving, and a block hash that is an address in an {{ODU_COORDINATES}}-coordinate knowledge space,
+halving, and a block hash that is an address in {{A_ODU_COORD}} {{ODU_COORDINATES}}-coordinate knowledge space,
 designated in writing before {{DATE}}.
 
 ## 12. Implementation status
@@ -294,7 +294,7 @@ Stated at the level of what a reviewer can check.
 
 The roadmap item that converts this paper into running code is a single named change: bind the
 ledger's transaction authorisation to the estate's existing record layer, so a WaterChain
-transaction carries a {{SIG_A}} signature over its signed span with a {{SIG_B}} companion
+transaction carries a {{SIG_A}} signature over its signed span with {{A_SIG_B}} {{SIG_B}} companion
 signature, and replace the floating-point balance fields with fixed-width integers at
 {{DECIMALS}} decimals. Both are mechanical once the constants in section 2 are fixed, and the first is the
 one that makes the durability claims in section 10 true of a running system instead of true of

@@ -38,6 +38,22 @@ OUT = os.path.join(HERE, "out")
 SRC = os.path.join(HERE, "src")
 GEN = os.path.join(HERE, "make_repo.py")
 
+# Which directory holds the published bytes. In the authoring layout the build writes out/ and nothing else, so
+# out/ is the tree. In the published repository the committed files sit beside this script and out/ is scratch a
+# reader creates by running the recipe, so grading out/ there would compare the generator against itself and
+# would never notice an edited committed file. The presence of a README at the script's own level tells the two
+# layouts apart.
+TREE = HERE if os.path.isfile(os.path.join(HERE, "README.md")) else OUT
+
+# Directories walked but not published: repository metadata, Python's cache, the authoring lane's private
+# inventory, and in a clone the scratch out/ the recipe itself writes.
+SKIP = [".git", "__pycache__", "lane"] + (["out"] if TREE == HERE else [])
+TREE_NAME = "the published tree" if TREE == HERE else "out/"
+
+# What the published repository carries besides the 7 files the build writes: the two inputs, the two tools and
+# the ignore rules. Any other path at the root of a clone is a file no recipe produced.
+CARRIED = [".gitignore", "make_repo.py", "check_repo.py", "src/facts.json", "src/paper.md"]
+
 TEXT_FILES = ["README.md", "EMISSION.md", "SUPERSEDED.md", "CITATION.bib", "LICENSE",
               "paper/aevcoin-waterchain.md", "figures/layer-map.svg"]
 
@@ -75,15 +91,17 @@ def sha(b):
 def load_files():
     files = {}
     for rel in TEXT_FILES:
-        p = os.path.join(OUT, rel)
+        p = os.path.join(TREE, rel)
         if not os.path.isfile(p):
             continue
         files[rel] = open(p, encoding="utf-8").read()
     extra = set()
-    for root, _d, fs in os.walk(OUT):
+    carried = set(CARRIED) if TREE == HERE else set()
+    for root, dirs, fs in os.walk(TREE):
+        dirs[:] = [d for d in dirs if d not in SKIP]
         for f in fs:
-            rel = os.path.relpath(os.path.join(root, f), OUT)
-            if rel not in files:
+            rel = os.path.relpath(os.path.join(root, f), TREE)
+            if rel not in files and rel not in carried:
                 extra.add(rel)
     return files, sorted(extra)
 
@@ -350,7 +368,7 @@ def cell_ROUTES(files, facts, opts):
     bad = []
     abs_urls = set()
     for rel, text in files.items():
-        base = os.path.dirname(os.path.join(OUT, rel))
+        base = os.path.dirname(os.path.join(TREE, rel))
         for label, target in links_in(text):
             if not label.strip():
                 bad.append(f"{rel}: empty link label for {target}")
@@ -710,7 +728,7 @@ def main(argv):
             print("    - " + f)
         bad += len(findings)
     for rel in extra:
-        print("UNBUILT   stray file in out/: " + rel)
+        print("UNBUILT   stray file in %s: %s" % (TREE_NAME, rel))
         bad += 1
     if INV:
         print("inventory   %d slugs, %d words, %d figures graded"

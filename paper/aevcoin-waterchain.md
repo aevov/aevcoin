@@ -70,7 +70,7 @@ with two changes, the block interval and the address property of section 7. Sect
 the prior art on the word from an unrelated party back to 2018, and states plainly that this
 estate claims no priority on the word. What is claimed here, and dated 2026-12-12, is the
 pairing: WaterChain as the record layer of a Proof-of-Coherence lattice whose blocks are
-addresses in an 256-coordinate knowledge space.
+addresses in a 256-coordinate knowledge space.
 
 ## 4. AevCoin, the credential
 
@@ -189,8 +189,8 @@ classes of standing on it:
 
 The published code scores the same quantity on a 0 to 100 scale and keeps 3 reward bands, 0.5x,
 1.0x and 1.5x of the base reward, with an eligibility floor at 30.0. That floor is 0.30 on the
-scale above and falls inside the Observer range, so a Observer node below it is paid nothing and
-produces no block even though the classes name it a mesh participant. These bands are the
+scale above and falls inside the Observer range, so an Observer node below it is paid nothing
+and produces no block even though the classes name it a mesh participant. These bands are the
 eligibility rule for block production as well as the reputation rule for the mesh, so one
 measurement serves both purposes.
 
@@ -358,7 +358,7 @@ The estate's earliest dated public record of the name AevCoin with the ticker AE
 2025-11-20T08:13:19Z, at commit 9d5a0119 in [aev-dev](https://github.com/aevov/aev-dev). The
 earliest dated public record of the brand domain is 2025-01-12. The claim made here is not to
 the words. It is to this specific combination: a Proof-of-Coherence ledger, a fixed
-21,000,000-unit credential with a 210-epoch halving, and a block hash that is an address in an
+21,000,000-unit credential with a 210-epoch halving, and a block hash that is an address in a
 256-coordinate knowledge space, designated in writing before 2026-12-12.
 
 ## 12. Implementation status
@@ -378,7 +378,7 @@ Stated at the level of what a reviewer can check.
 
 The roadmap item that converts this paper into running code is a single named change: bind the
 ledger's transaction authorisation to the estate's existing record layer, so a WaterChain
-transaction carries a BIP-340 Schnorr signature over its signed span with a ML-DSA-65 companion
+transaction carries a BIP-340 Schnorr signature over its signed span with an ML-DSA-65 companion
 signature, and replace the floating-point balance fields with fixed-width integers at 6
 decimals. Both are mechanical once the constants in section 2 are fixed, and the first is the
 one that makes the durability claims in section 10 true of a running system instead of true of a
