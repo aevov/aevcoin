@@ -54,6 +54,8 @@ that contribution.
 
 - Framework spine: [auf-papers](https://github.com/aevov/auf-papers) and
   [afolabi-unified-framework](https://github.com/aevov/afolabi-unified-framework).
+- Condition set whose SEC-1 states the 𝕄 the mint rule reads:
+  [physics-of-intelligence](https://github.com/aevov/physics-of-intelligence).
 - Language preservation whose archives need this record layer:
   [Cultural Structural Resonance](https://github.com/aevov/auf-papers/blob/master/Cultural_Structural_Resonance.pdf).
 - Name system and transport the credential settles over:

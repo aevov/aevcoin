@@ -108,11 +108,17 @@ coherence_share(node, epoch) = Σ events(node, epoch) of (base_rate × 𝕄 × c
 
 `epoch_pool` is fixed by the schedule in section 5. `coherence_share` is a node's verified
 contribution to that epoch relative to the mesh total, computed from the same quantities the AUF
-uses for reputation: mirror-constant contribution, stability factor, and the SEC condition set.
-`severity` is the consensus-determined factor for a dissonant event, bounded by the slashing
-ceiling. Nothing else creates AEV, and nothing outside the ledger removes it. Normalising the
-product rule against a fixed pool is what keeps the cap closed: the original formulation mints
-per event with no ceiling, which is the inflationary model superseded in section 13.
+uses for reputation: mirror-constant contribution, stability factor, and the
+[SEC condition set](https://github.com/aevov/physics-of-intelligence/blob/main/README.md#42-the-sec-conditions),
+whose SEC-1 row states 𝕄 as the mirror ratio measurable at substrate level. Two things follow
+from citing that record rather than restating it. The condition set belongs to it, so this paper
+adds no condition and grades none. And naming a quantity in a mint rule does not make the
+condition hold, because SEC-1 is a property of a machine's substrate and not a field of a
+transaction. `severity` is the consensus-determined factor for a dissonant event, bounded by the
+slashing ceiling. Nothing else creates AEV, and nothing outside the ledger removes it.
+Normalising the product rule against a fixed pool is what keeps the cap closed: the original
+formulation mints per event with no ceiling, which is the inflationary model superseded in
+section 13.
 
 ## 5. The emission schedule, derived
 

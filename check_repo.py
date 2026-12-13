@@ -63,6 +63,7 @@ PUBLIC_REPOS = {"aevov/aev-dev", "aevov/Aevov-Web3", "aevov/afolabi-unified-fram
                 "aevov/auf-papers", "aevov/acl-3.0", "aevov/quantum-web-standards",
                 "aevov/quantum-internet", "aevov/quantum-lattice-cryptography",
                 "aevov/bitcoin-node", "aevov/philosophy-of-intelligence",
+                "aevov/physics-of-intelligence",
                 "aevov/Afolabi-LBM-170B-Lattice", "aevov/aevcoin",
                 "wpwakanda/aevcoin", "wpwakanda/auf-library", "wpwakanda/laws-of-sentience",
                 "wpwakanda/quantum-typesafety", "wpwakanda/aevov-site"}

@@ -546,6 +546,8 @@ def readme():
         "",
         f"- Framework spine: [{L['auf_papers'].rsplit('/', 1)[-1]}]({L['auf_papers']}) and "
         f"[afolabi-unified-framework]({L['unified_framework']}).",
+        f"- Condition set whose SEC-1 states the 𝕄 the mint rule reads: "
+        f"[physics-of-intelligence]({L['physics']}).",
         f"- Language preservation whose archives need this record layer: "
         f"[Cultural Structural Resonance]({L['auf_papers_csr_pdf']}).",
         f"- Name system and transport the credential settles over: "
