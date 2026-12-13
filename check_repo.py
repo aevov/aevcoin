@@ -66,7 +66,8 @@ PUBLIC_REPOS = {"aevov/aev-dev", "aevov/Aevov-Web3", "aevov/afolabi-unified-fram
                 "aevov/physics-of-intelligence",
                 "aevov/Afolabi-LBM-170B-Lattice", "aevov/aevcoin",
                 "wpwakanda/aevcoin", "wpwakanda/auf-library", "wpwakanda/laws-of-sentience",
-                "wpwakanda/quantum-typesafety", "wpwakanda/aevov-site"}
+                "wpwakanda/quantum-typesafety", "wpwakanda/aevov-site",
+                "aevov/cultural-structural-resonance"}
 
 # Names and figures that must never reach a public surface live in lane/private-inventory.json, not
 # in this file: publishing the inventory would disclose the private tree's shape, which is the
@@ -518,12 +519,16 @@ def cell_SECREFS(files, facts, opts):
 
 def cell_DATES(files, facts, opts):
     des = datetime.date.fromisoformat(facts["designation"]["date_utc"])
+    # The revision date is the ceiling: a read stamp of a cited record may postdate the designation,
+    # a date nothing in the tree revises may not.
+    rev = facts["designation"].get("revised_utc", facts["designation"]["date_utc"])
+    bar = datetime.date.fromisoformat(rev)
     bad = []
     for rel, text in files.items():
         for m in re.finditer(r"(20\d\d)-(\d\d)-(\d\d)", text):
             d = datetime.date(*map(int, m.groups()))
-            if d > des:
-                bad.append(f"{rel}: date {m.group(0)} is after the designation date")
+            if d > bar:
+                bad.append(f"{rel}: date {m.group(0)} is after the revision date {bar.isoformat()}")
         if rel == "CITATION.bib" and not re.search(r"year\s+= \{%s\}" % des.year, text):
             bad.append("CITATION.bib: year does not match the designation")
     stale = ["2026-11", "18 decimals or 1,000,000,000 units", "four different descriptions",
@@ -535,6 +540,9 @@ def cell_DATES(files, facts, opts):
     for key, val in f.items():
         if val.split("T")[0] not in files["paper/aevcoin-waterchain.md"]:
             bad.append(f"paper: floor {key} ({val}) not printed")
+    if rev not in files["paper/aevcoin-waterchain.md"]:
+        bad.append(f"paper: the ceiling date {rev} is printed nowhere, so nothing published "
+                   "carries the revision the other dates are graded against")
     return bad
 
 
@@ -678,7 +686,11 @@ def selftest():
                       "no heading"))
     checks.append(mut("future date published", "DATES",
                       cp("paper/aevcoin-waterchain.md", lambda t: t + "\nRead back on 2027-01-04.\n"),
-                      "after the designation date"))
+                      "after the revision date"))
+    checks.append(mut("revision date erased from the paper", "DATES",
+                      cp("paper/aevcoin-waterchain.md",
+                         lambda t: t.replace(facts["designation"]["revised_utc"], "2026-12-11")),
+                      "ceiling date"))
     checks.append(mut("figure loses the cap", "FIGURE",
                       cp("figures/layer-map.svg", lambda t: t.replace("21,000,000", "21,000,00")),
                       "does not carry"))

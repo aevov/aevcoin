@@ -1,6 +1,7 @@
 {
   "designation": {
     "date_utc": "2026-12-12",
+    "revised_utc": "2026-12-13",
     "version": "1.0",
     "author": "Babatope Afolabi",
     "orcid": "0009-0002-9146-2587",
@@ -178,6 +179,7 @@
   ],
   "links": {
     "auf_papers_csr_pdf": "https://github.com/aevov/auf-papers/blob/master/Cultural_Structural_Resonance.pdf",
+    "csr_repo": "https://github.com/aevov/cultural-structural-resonance",
     "auf_papers": "https://github.com/aevov/auf-papers",
     "acl30": "https://github.com/aevov/acl-3.0",
     "quantum_web_standards": "https://github.com/aevov/quantum-web-standards",
@@ -442,7 +444,15 @@
     "languages_endangered": 2500,
     "tier_count": 5,
     "tier1_seeds": 150,
-    "anchor": "its §4 priority-tier table"
+    "anchor": "its §4 priority-tier table",
+    "record": {
+      "commit": "64fd171d522899d8edc9e2d92123d541491d2d87",
+      "read": "2026-12-13T01:57Z",
+      "files": 9,
+      "sections": 8,
+      "sections_specified": 6,
+      "sections_theoretical": 2
+    }
   },
   "framework": {
     "resonance_age_from": 2026,

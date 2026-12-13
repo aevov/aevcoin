@@ -107,6 +107,7 @@ def derive():
 V = derive()
 
 CSR = facts["csr"]
+CSR_REC = CSR["record"]
 SEL = facts["selector"]
 W4 = facts["web4_prior_block"]
 LANGS_USED = CSR["languages_in_use"]
@@ -122,6 +123,13 @@ for _r in V["rows"]:
     assert abs(_running - _r["issued_aev"]) < 1e-9, _r["k"]
     assert abs(_r["period_aev"] - _r["subsidy_aev"] * V["halving_epochs"]) < 1e-9, _r["k"]
 assert CSR_CHANNELS == LANGS_USED ** 2
+# The designated language record's own section table scores 8 rows as 6 plus 2; the paper quotes it.
+assert CSR_REC["sections"] == CSR_REC["sections_specified"] + CSR_REC["sections_theoretical"]
+assert re.fullmatch(r"[0-9a-f]{40}", CSR_REC["commit"]), "csr record commit is not a full id"
+# The record is cited with a read stamp, so the document carries a revision date that has to follow
+# the date its identity was designated.
+assert D["revised_utc"] >= D["date_utc"], "revision date precedes the designation date"
+assert CSR_REC["read"].startswith(D["revised_utc"]), "the record read stamp is not the revision date"
 
 CAP_CHECK = (
     f"sum over k of {n(V['halving_epochs'])} epochs × {n(V['epoch_pool_aev'])} AEV ÷ 2^k "
@@ -211,6 +219,11 @@ def table_provenance():
     out.append(
         f"| {D['date_utc']} | this designation, [{D['repo']}]({L['aevcoin_repo']}) | the canonical "
         f"{C['name']} {D['version']} identity and the WaterChain definition |"
+    )
+    out.append(
+        f"| {D['revised_utc']} | cross-link to [cultural-structural-resonance]({L['csr_repo']}), "
+        f"commit `{CSR_REC['commit'][:7]}` | the `.aevGR` format record section 10 cites, read "
+        f"{CSR_REC['read']} |"
     )
     return "\n".join(out)
 
@@ -345,6 +358,7 @@ SCALARS = {
     "ORCID": D["orcid"],
     "HOLDER": D["holder"],
     "DATE": D["date_utc"],
+    "REVISED": D["revised_utc"],
     "VERSION": D["version"],
     "LICENSE": D["license"],
     "CAP_AEV": n(C["cap_aev"]),
@@ -431,6 +445,12 @@ SCALARS = {
     "CSR_ANCHOR": CSR["anchor"],
     "CSR_LANGS": n(LANGS_USED),
     "CSR_TIERS": str(CSR["tier_count"]),
+    "CSR_REC_COMMIT": CSR_REC["commit"],
+    "CSR_REC_READ": CSR_REC["read"],
+    "CSR_REC_FILES": str(CSR_REC["files"]),
+    "CSR_REC_SECTIONS": str(CSR_REC["sections"]),
+    "CSR_REC_SPECIFIED": str(CSR_REC["sections_specified"]),
+    "CSR_REC_THEORETICAL": str(CSR_REC["sections_theoretical"]),
     "SIG_A": C["sig_a"],
     "SIG_B": C["sig_b"],
     "A_SIG_B": article(C["sig_b"]),
@@ -514,7 +534,8 @@ def readme():
         f"# {C['name']} on WaterChain",
         "",
         f"The designated record layer and credential of the Afolabi Unified Framework. "
-        f"Designated {D['date_utc']}, version {D['version']}, by {D['author']} "
+        f"Designated {D['date_utc']}, version {D['version']}, revised {D['revised_utc']}, "
+        f"by {D['author']} "
         f"(ORCID [{D['orcid']}]({L['orcid']})), {D['holder']}, {D['license']}.",
         "",
         "## The canonical identity",
@@ -549,7 +570,8 @@ def readme():
         f"- Condition set whose SEC-1 states the 𝕄 the mint rule reads: "
         f"[physics-of-intelligence]({L['physics']}).",
         f"- Language preservation whose archives need this record layer: "
-        f"[Cultural Structural Resonance]({L['auf_papers_csr_pdf']}).",
+        f"[cultural-structural-resonance]({L['csr_repo']}), which designates the `.aevGR` format, and "
+        f"[Cultural Structural Resonance]({L['auf_papers_csr_pdf']}), the paper it specifies against.",
         f"- Name system and transport the credential settles over: "
         f"[quantum-web-standards]({L['quantum_web_standards']}), "
         f"[quantum-internet]({L['quantum_internet']}).",

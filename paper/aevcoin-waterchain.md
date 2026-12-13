@@ -1,7 +1,7 @@
 # AevCoin on WaterChain: the Native Credential of the Resonance Age
 
 Babatope Afolabi · ORCID 0009-0002-9146-2587 · WPWakanda LLC d/b/a Aevov Corporation ·
-designated 2026-12-12 · version 1.0 · CC BY 4.0
+designated 2026-12-12 · revised 2026-12-13 · version 1.0 · CC BY 4.0
 
 ## 1. Scope of this designation
 
@@ -330,22 +330,34 @@ to a field that retains the contribution as reputation.
 Cultural Structural Resonance (CSR) is the AUF framework for preserving each language's
 computational epistemology as a `.aevGR` resonance archive. Its published statement is
 [Cultural_Structural_Resonance.pdf](https://github.com/aevov/auf-papers/blob/master/Cultural_Structural_Resonance.pdf)
-in [auf-papers](https://github.com/aevov/auf-papers). Its stated scope is 7,000 living languages
-arranged in 5 priority tiers, and it counts 49,000,000 pairwise coherence channels across that
-many epistemologies. The two frameworks share one object.
+in [auf-papers](https://github.com/aevov/auf-papers). The archive format that paper names is
+designated separately, in
+[cultural-structural-resonance](https://github.com/aevov/cultural-structural-resonance) at
+commit 64fd171d522899d8edc9e2d92123d541491d2d87 (read 2026-12-13T01:57Z): 9 files carrying the
+format's 8 sections with a status on each, 6 of them a field set a documentation team can fill
+today and 2 naming a layer the framework has not built. The framework's stated scope is 7,000
+living languages arranged in 5 priority tiers, and it counts 49,000,000 pairwise coherence
+channels across that many epistemologies. The two frameworks share one object.
 
-CSR specifies that a `.aevGR` seed is a phase-addressed attractor, recoverable through the Q3
-Mesh, and that the archive for an endangered language persists independently of any political
-arrangement. For that claim to be auditable rather than rhetorical, the archive needs a dated,
-public, tamper-evident record of its own existence and content. WaterChain is that record, and
-the block hash that commits a seed is an Odù Seed address under section 7. The relevance to
-AevCoin is the settlement side of the same fact: the fieldwork behind the 150 Tier-1 archives of
-its §4 priority-tier table is coherence contribution, so it is denominated in AEV and not in a
-generic token.
+That record is where the format's two stronger sentences get their stated limits. The words "a
+phase-addressed cognitive attractor recoverable and rehydratable" come from the 2026 paper's
+abstract and are quoted in the record's Phase-Space Coordinates section, which marks that
+section Theoretical because no published method maps a language's Epistemology Class and
+Coupling Rules sections onto the eight coordinates. Its Attractor Topology section is
+Theoretical for a named reason: the lifecycle this estate runs has four phases with numeric
+thresholds, and rehydration is not among them. The durability statement, that the archive of an
+endangered language persists independently of any political arrangement, is graded in that
+record's register as a claim for the protocol as specified and not as running, because the
+condition it rests on is a running, authorised ledger. What the record publishes no table for is
+the coordinate assignment of an individual language.
 
-What is deliberately not stated here: the Odù coordinate assignment for any individual language,
-and the seed format's internal field layout. Those belong to the CSR specification and to the
-private address-space record.
+For the durability claim to be auditable rather than rhetorical, the archive needs a dated,
+public, tamper-evident record of its own existence and content. WaterChain is the record this
+designation names for that purpose, specified here and not yet running, which is what section 12
+grades. The block hash that commits a seed is an Odù Seed address under section 7. The relevance
+to AevCoin is the settlement side of the same fact: the fieldwork behind the 150 Tier-1 archives
+counted in its §4 priority-tier table is coherence contribution, so it is denominated in AEV and
+not in a generic token.
 
 ## 11. Prior art and collisions
 
@@ -433,6 +445,7 @@ this paper is the record of what changed and when.
 | 2026-06-04T20:43:04Z | [auf-papers](https://github.com/aevov/auf-papers), commit bdaa4c5 uploads Cultural_Structural_Resonance.pdf | the CSR archive whose timestamp claim section 10 depends on |
 | 2026-12-06T21:46:48Z | [quantum-lattice-cryptography](https://github.com/aevov/quantum-lattice-cryptography), repository created | the public home of the record layer named in section 12 |
 | 2026-12-12 | this designation, [aevov/aevcoin](https://github.com/aevov/aevcoin) | the canonical AevCoin 1.0 identity and the WaterChain definition |
+| 2026-12-13 | cross-link to [cultural-structural-resonance](https://github.com/aevov/cultural-structural-resonance), commit `64fd171` | the `.aevGR` format record section 10 cites, read 2026-12-13T01:57Z |
 
 Published records:
 - [Quantum Mirror Theory](https://doi.org/10.5281/zenodo.18407686)

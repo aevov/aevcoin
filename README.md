@@ -1,7 +1,7 @@
 # AevCoin on WaterChain
 
 The designated record layer and credential of the Afolabi Unified Framework. Designated
-2026-12-12, version 1.0, by Babatope Afolabi (ORCID
+2026-12-12, version 1.0, revised 2026-12-13, by Babatope Afolabi (ORCID
 [0009-0002-9146-2587](https://orcid.org/0009-0002-9146-2587)), WPWakanda LLC d/b/a Aevov
 Corporation, CC BY 4.0.
 
@@ -57,7 +57,10 @@ that contribution.
 - Condition set whose SEC-1 states the 𝕄 the mint rule reads:
   [physics-of-intelligence](https://github.com/aevov/physics-of-intelligence).
 - Language preservation whose archives need this record layer:
-  [Cultural Structural Resonance](https://github.com/aevov/auf-papers/blob/master/Cultural_Structural_Resonance.pdf).
+  [cultural-structural-resonance](https://github.com/aevov/cultural-structural-resonance), which
+  designates the `.aevGR` format, and
+  [Cultural Structural Resonance](https://github.com/aevov/auf-papers/blob/master/Cultural_Structural_Resonance.pdf),
+  the paper it specifies against.
 - Name system and transport the credential settles over:
   [quantum-web-standards](https://github.com/aevov/quantum-web-standards),
   [quantum-internet](https://github.com/aevov/quantum-internet).

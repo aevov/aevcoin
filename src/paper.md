@@ -1,6 +1,6 @@
 # {{TITLE}}
 
-{{AUTHOR}} · ORCID {{ORCID}} · {{HOLDER}} · designated {{DATE}} · version {{VERSION}} · {{LICENSE}}
+{{AUTHOR}} · ORCID {{ORCID}} · {{HOLDER}} · designated {{DATE}} · revised {{REVISED}} · version {{VERSION}} · {{LICENSE}}
 
 ## 1. Scope of this designation
 
@@ -260,22 +260,32 @@ delineation: {{BTC_CRITIQUE}}
 Cultural Structural Resonance (CSR) is the AUF framework for preserving each language's
 computational epistemology as a `.aevGR` resonance archive. Its published statement is
 [Cultural_Structural_Resonance.pdf]({{L:auf_papers_csr_pdf}}) in
-[auf-papers]({{L:auf_papers}}). Its stated scope is {{CSR_LANGS}} living languages arranged in
-{{CSR_TIERS}} priority tiers, and it counts {{CSR_CHANNELS}} pairwise coherence channels across
+[auf-papers]({{L:auf_papers}}). The archive format that paper names is designated separately, in
+[cultural-structural-resonance]({{L:csr_repo}}) at commit {{CSR_REC_COMMIT}} (read {{CSR_REC_READ}}):
+{{CSR_REC_FILES}} files carrying the format's {{CSR_REC_SECTIONS}} sections with a status on each,
+{{CSR_REC_SPECIFIED}} of them a field set a documentation team can fill today and {{CSR_REC_THEORETICAL}}
+naming a layer the framework has not built. The framework's stated scope is {{CSR_LANGS}} living languages
+arranged in {{CSR_TIERS}} priority tiers, and it counts {{CSR_CHANNELS}} pairwise coherence channels across
 that many epistemologies. The two frameworks share one object.
 
-CSR specifies that a `.aevGR` seed is a phase-addressed attractor, recoverable through the Q3
-Mesh, and that the archive for an endangered language persists independently of any political
-arrangement. For that claim to be auditable rather than rhetorical, the archive needs a dated,
-public, tamper-evident record of its own existence and content. WaterChain is that record, and
-the block hash that commits a seed is an Odù Seed address under section 7. The relevance to
-AevCoin is the settlement side of the same fact: the fieldwork behind the {{CSR_TIER1}} Tier-1
-archives of {{CSR_ANCHOR}} is coherence contribution, so it is denominated in {{SYMBOL}} and not in
-a generic token.
+That record is where the format's two stronger sentences get their stated limits. The words "a
+phase-addressed cognitive attractor recoverable and rehydratable" come from the 2026 paper's abstract
+and are quoted in the record's Phase-Space Coordinates section, which marks that section Theoretical
+because no
+published method maps a language's Epistemology Class and Coupling Rules sections onto the eight
+coordinates. Its Attractor Topology section is Theoretical for a named reason: the lifecycle this estate
+runs has four phases with numeric thresholds, and rehydration is not among them. The durability
+statement, that the archive of an endangered language persists independently of any political
+arrangement, is graded in that record's register as a claim for the protocol as specified and not as
+running, because the condition it rests on is a running, authorised ledger. What the record publishes no
+table for is the coordinate assignment of an individual language.
 
-What is deliberately not stated here: the Odù coordinate assignment for any individual language,
-and the seed format's internal field layout. Those belong to the CSR specification and to the
-private address-space record.
+For the durability claim to be auditable rather than rhetorical, the archive needs a dated, public,
+tamper-evident record of its own existence and content. WaterChain is the record this designation names
+for that purpose, specified here and not yet running, which is what section 12 grades. The block hash
+that commits a seed is an Odù Seed address under section 7. The relevance to AevCoin is the settlement
+side of the same fact: the fieldwork behind the {{CSR_TIER1}} Tier-1 archives counted in {{CSR_ANCHOR}} is
+coherence contribution, so it is denominated in {{SYMBOL}} and not in a generic token.
 
 ## 11. Prior art and collisions
 
