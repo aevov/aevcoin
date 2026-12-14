@@ -67,7 +67,8 @@ PUBLIC_REPOS = {"aevov/aev-dev", "aevov/Aevov-Web3", "aevov/afolabi-unified-fram
                 "aevov/Afolabi-LBM-170B-Lattice", "aevov/aevcoin",
                 "wpwakanda/aevcoin", "wpwakanda/auf-library", "wpwakanda/laws-of-sentience",
                 "wpwakanda/quantum-typesafety", "wpwakanda/aevov-site",
-                "aevov/cultural-structural-resonance"}
+                "aevov/cultural-structural-resonance",
+                "aevov/opensi", "wpwakanda/opensi", "aevov/qns-specification"}
 
 # Names and figures that must never reach a public surface live in lane/private-inventory.json, not
 # in this file: publishing the inventory would disclose the private tree's shape, which is the
@@ -76,14 +77,33 @@ PUBLIC_REPOS = {"aevov/aev-dev", "aevov/Aevov-Web3", "aevov/afolabi-unified-fram
 INV_PATH = os.path.join(HERE, "lane", "private-inventory.json")
 INV = json.load(open(INV_PATH, encoding="utf-8")) if os.path.isfile(INV_PATH) else None
 
-ALLOWED_HOSTS = {"github.com", "huggingface.co", "orcid.org", "doi.org", "web.archive.org"}
+ALLOWED_HOSTS = {"github.com", "huggingface.co", "orcid.org", "doi.org", "web.archive.org",
+                 "wpwakanda-opensi.static.hf.space"}
 
 # Hub URL segments that name a surface type rather than an owner.
 HUB_PREFIXES = ("spaces", "datasets", "models")
 
+# A Space is addressed at its project root on huggingface.co: a page suffix under /spaces/ answers 404,
+# because the Hub serves the Space's own routes there and not its files. Pages are cited on the static
+# host instead, so a /spaces/owner/slug/page.html route in published copy is a dead route.
+HUB_PAGE_ROUTE = re.compile(r"huggingface\.co/spaces/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+"
+                            r"(?:/[A-Za-z0-9_.-]+)*")
+
 CELLS = ["TOKENS", "FIGURES", "SUMS", "DIVISION", "PRIVATE", "MONEY", "AUTHOR",
-         "ROUTES", "URLTEXT", "ANCHORS", "TABLES", "RECORDS", "SECREFS", "DATES",
+         "ROUTES", "URLTEXT", "ANCHORS", "TABLES", "RECORDS", "OPENSI", "SECREFS", "DATES",
          "FIGURE", "REGEN"]
+
+# The two surfaces the platform placement must reach, and the day-month-year form the record's date is
+# printed in. The formatter is written again here, as the emission arithmetic is: a gate that calls the
+# generator's own helper cannot see that helper's defect.
+OPENSI_SURFACES = ("paper/aevcoin-waterchain.md", "README.md")
+MONTH_NAMES = ("", "January", "February", "March", "April", "May", "June", "July", "August",
+               "September", "October", "November", "December")
+
+
+def prose_date(iso):
+    y, mo, d = (int(x) for x in iso.split("-"))
+    return f"{d} {MONTH_NAMES[mo]} {y}"
 
 
 def sha(b):
@@ -500,6 +520,154 @@ def cell_RECORDS(files, facts, opts):
     return bad
 
 
+def opensi_expect(facts):
+    """What the placement must print, rebuilt from facts without reading the generator.
+
+    Returns the routes in the order the placement carries them, the figures that make the pin
+    checkable, and the sentences that carry the estate's own relation and the two boundaries.
+    """
+    o = facts["opensi"]
+    rec = o["record"]
+    lk = facts["links"]
+    routes = [
+        ("record route", lk["opensi_repo"]),
+        ("pinned designation route",
+         "https://github.com/%s/blob/%s/%s" % (o["repo"], rec["commit"], rec["path"])),
+        ("space route", lk["opensi_space"]),
+        ("page index route", lk["opensi_index"]),
+        ("page conditions route", lk["opensi_conditions"]),
+    ]
+    figures = [
+        ("commit", rec["commit"]),
+        ("byte count", f"{rec['bytes']:,}"),
+        ("digest", rec["digest"]),
+        ("designation date", prose_date(o["date_utc"])),
+    ]
+    sentences = [o["relation"]] + [
+        b.format(labels=f"{o['labels_read']:,}", login=o["login_taken"], profile=o["profile_taken"],
+                 qns=o["qns_repo"], qns_route=o["qns_route"])
+        for b in o["boundaries"]]
+    return routes, figures, sentences
+
+
+def opensi_clone_read(rec):
+    """Re-read the designated record from the platform repository's own commit, off the network.
+
+    None when this host carries no clone, which is the case in a fresh clone of this repository: the
+    read is then named as not run by main() rather than counted as a zero it did not produce.
+    """
+    # This lane sits at scratch/aevcoin-repo/repo and the platform clone at scratch/opensi-repo, so the
+    # relative depth is a property of where the tree was checked out and not of the read. Each candidate is
+    # tried, and a tree with no clone nearby returns None rather than grading a figure it never fetched.
+    clone = None
+    for parent in ("..", "../..", "../../.."):
+        probe = os.path.normpath(os.path.join(HERE, parent, "opensi-repo"))
+        if os.path.isdir(os.path.join(probe, ".git")):
+            clone = probe
+            break
+    if clone is None:
+        return None
+    out = {}
+    for key, args in (("tip", ["rev-parse", "HEAD"]),
+                      ("blob", ["show", "%s:%s" % (rec["commit"], rec["path"])])):
+        try:
+            r = subprocess.run(["git", "-C", clone] + args, capture_output=True, timeout=60)
+        except Exception as exc:
+            return {"error": f"{key} read raised {type(exc).__name__}"}
+        if r.returncode != 0:
+            return {"error": f"{key} read exited {r.returncode}"}
+        out[key] = r.stdout
+    return {"tip": out["tip"].decode().strip(),
+            "bytes": len(out["blob"]),
+            "digest": sha(out["blob"])}
+
+
+def opensi_served_read(facts, rec):
+    """The same object read over the route a reader uses, so the pin is graded as served and not only as stored."""
+    url = ("https://raw.githubusercontent.com/%s/%s/%s"
+           % (facts["opensi"]["repo"], "main", rec["path"]))
+    pinned = ("https://github.com/%s/blob/%s/%s"
+              % (facts["opensi"]["repo"], rec["commit"], rec["path"]))
+    body = http_get(url)
+    return None if body is None else {"url": url, "pinned": pinned, "bytes": len(body),
+                                      "digest": sha(body)}
+
+
+def http_get(url):
+    req = urllib.request.Request(url, method="GET",
+                                 headers={"User-Agent": "Mozilla/5.0 (aevcoin-lane record read)"})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return r.read()
+    except Exception:
+        return None
+
+
+def cell_OPENSI(files, facts, opts):
+    """The platform designation's inbound placement, graded against the record it cites.
+
+    Three reads, each with its own failure shape. The rendered surfaces must carry the five routes in
+    the order the placement states them, because a placement that lost its route or its Space is an
+    inbound link that no longer arrives. The pin's figures must be the figures facts records, because a
+    commit sha typed into prose is the defect this lane exists to prevent. And the record must still be
+    what its own commit holds, read from the platform repository's clone here, because a pinned citation
+    whose figures drifted is a citation to a document nobody publishes.
+    """
+    o = facts["opensi"]
+    rec = o["record"]
+    routes, figures, sentences = opensi_expect(facts)
+    bad = []
+    for rel in OPENSI_SURFACES:
+        text = files[rel]
+        # A sentence is graded on the line a reader sees it on: the build refills prose at 96 columns,
+        # so a sentence spans several source lines and a raw substring test would report it missing.
+        flat = re.sub(r"\s+", " ", text)
+        order, complete = [], True
+        for tag, url in routes:
+            at = text.find("](%s)" % url)
+            if at < 0:
+                complete = False
+                bad.append(f"{rel}: the Open SI placement lost its {tag} {url}")
+            order.append(at)
+        if complete and order != sorted(order):
+            bad.append(f"{rel}: the Open SI placement lost the order of its routes")
+        for name, want in figures:
+            # Graded on the joined text for the same reason the sentences are: the build refills prose,
+            # so a figure can straddle a wrap boundary while still reading correctly to a reader. A
+            # figure that disagrees with facts is still caught, only not one line at a time.
+            if want not in flat:
+                bad.append(f"{rel}: the Open SI figure {name} is not the recorded value {want!r}")
+        for s in sentences:
+            if s not in flat:
+                bad.append(f"{rel}: the Open SI placement lost its sentence {s[:44]!r}")
+        for m in HUB_PAGE_ROUTE.finditer(text):
+            if o["space"].split("/")[1] in m.group(0).lower():
+                bad.append(f"{rel}: Hub page route {m.group(0)} resolves nowhere, since a Space is "
+                           "addressed at its project root and its pages are cited on the static host")
+    live = opensi_clone_read(rec)
+    if live and "error" in live:
+        bad.append(f"opensi record drift: {live['error']}")
+    if live and "error" not in live:
+        if live["tip"] != rec["commit"]:
+            bad.append(f"opensi record drift: the platform clone's tip {live['tip'][:12]} is not the "
+                       f"pinned commit {rec['commit'][:12]}, so the cited record has moved")
+        if live["bytes"] != rec["bytes"]:
+            bad.append(f"opensi record drift: {rec['path']} at the pinned commit is {live['bytes']} "
+                       f"bytes, the tree prints {rec['bytes']:,}")
+        if live["digest"] != rec["digest"]:
+            bad.append("opensi record drift: the digest of the record at the pinned commit is not the "
+                       "SHA-256 the tree prints")
+    if opts.get("links"):
+        served = opensi_served_read(facts, rec)
+        if served is None:
+            bad.append("opensi record unread over the network: the served read did not run")
+        elif served["bytes"] != rec["bytes"] or served["digest"] != rec["digest"]:
+            bad.append(f"opensi record drift: {served['url']} serves {served['bytes']} bytes, digest "
+                       f"{served['digest'][:16]}…, the tree prints {rec['bytes']:,} and "
+                       f"{rec['digest'][:16]}…")
+    return bad
+
+
 def cell_SECREFS(files, facts, opts):
     paper = files["paper/aevcoin-waterchain.md"]
     heads = {int(m.group(1)) for m in re.finditer(r"(?m)^## (\d+)\.", paper)}
@@ -636,6 +804,15 @@ def selftest():
         d[rel] = fn(d[rel])
         return d
 
+    def ws_sub(t, old, new):
+        """Cut a phrase the build may have wrapped across two lines.
+
+        The published prose is refilled at WRAP_AT, so a bound sentence's words straddle newlines. A
+        literal replace would then change nothing and the mutant would report a clean cell for the
+        wrong reason, so every space in the phrase is read as any run of whitespace.
+        """
+        return re.sub(r"\s+".join(re.escape(w) for w in old.split()), new, t, count=1)
+
     print("selftest: each mutant must be named by the cell that grades it")
     checks = []
 
@@ -680,6 +857,63 @@ def selftest():
     checks.append(mut("superseded row field lost", "RECORDS",
                       cp("SUPERSEDED.md", lambda t: t.replace("1,000,000,000 AEV fixed", "X AEV")),
                       "lost its"))
+    os_anchor = "github.com/aevov/opensi/blob/"
+    os_rec = facts["opensi"]["record"]
+    # The paper carries a second link to the record in its reference list, so the needle there is the
+    # pinned designation route, which only the placement prints. The index has no reference list, so the
+    # plain record route is the needle there.
+    checks.append(mut("opensi placement deleted from the paper", "OPENSI",
+                      cp("paper/aevcoin-waterchain.md", lambda t: drop_block(t, os_anchor)),
+                      "placement lost its pinned designation route"))
+    checks.append(mut("opensi placement deleted from the index", "OPENSI",
+                      cp("README.md", lambda t: drop_block(t, os_anchor)),
+                      "placement lost its record route"))
+    checks.append(mut("opensi pin moved", "OPENSI",
+                      cp("paper/aevcoin-waterchain.md",
+                         lambda t: t.replace(os_rec["commit"],
+                                             os_rec["commit"][:-1] + ("1" if os_rec["commit"][-1] != "1"
+                                                                      else "2"))),
+                      "figure commit is not the recorded value"))
+    checks.append(mut("hub page route planted", "OPENSI",
+                      cp("README.md", lambda t: t.replace(
+                          "## What this repository does not contain",
+                          "Pages of the platform Space are read at "
+                          "[conditions](https://huggingface.co/spaces/wpwakanda/opensi/conditions.html)."
+                          "\n\n## What this repository does not contain", 1)),
+                      "Hub page route"))
+    # The four figures and the bound sentences each get their own cut, so a cell that graded only the
+    # routes would report NOT DETECTED here rather than passing for the wrong reason.
+    checks.append(mut("opensi byte count aged", "OPENSI",
+                      cp("README.md", lambda t: ws_sub(t, f"{os_rec['bytes']:,} bytes", "3,902 bytes")),
+                      "figure byte count is not the recorded value"))
+    checks.append(mut("opensi digest altered", "OPENSI",
+                      cp("paper/aevcoin-waterchain.md",
+                         lambda t: t.replace(os_rec["digest"],
+                                             hashlib.sha256(b"designation").hexdigest())),
+                      "figure digest is not the recorded value"))
+    checks.append(mut("opensi condition-summary route repointed", "OPENSI",
+                      cp("README.md", lambda t: t.replace(
+                          "https://wpwakanda-opensi.static.hf.space/conditions.html",
+                          "https://wpwakanda-opensi.static.hf.space/index.html")),
+                      "lost its page conditions route"))
+    checks.append(mut("opensi non-exclusion bound turned into an exclusion", "OPENSI",
+                      cp("README.md", lambda t: ws_sub(t, "is not contested there",
+                                                      "is reserved to this estate alone")),
+                      "placement lost its sentence"))
+    checks.append(mut("opensi labels claimed instead of disclaimed", "OPENSI",
+                      cp("paper/aevcoin-waterchain.md",
+                         lambda t: ws_sub(t, "The estate holds none of the",
+                                          "The estate holds all of the")),
+                      "placement lost its sentence"))
+    checks.append(mut("opensi naming direction reversed", "OPENSI",
+                      cp("README.md", lambda t: ws_sub(t, "the naming runs one way",
+                                                      "the naming runs both ways")),
+                      "placement lost its sentence"))
+    checks.append(mut("opensi rhythm bound dropped", "OPENSI",
+                      cp("paper/aevcoin-waterchain.md",
+                         lambda t: ws_sub(t, "carry an original rhythm and colour arrangement",
+                                          "carry the estate's page form")),
+                      "placement lost its sentence"))
     checks.append(mut("section reference orphaned", "SECREFS",
                       cp("paper/aevcoin-waterchain.md", lambda t: t.replace("section 12",
                                                                             "section 19")),
@@ -708,6 +942,15 @@ def selftest():
     for f in fails:
         print("  FAIL " + f)
     return 1 if fails else 0
+
+
+def drop_block(text, anchor):
+    """Cut the paragraph carrying an anchor out of a surface, as an editor who deleted the placement would.
+
+    Splitting on blank lines rather than on the placement's own words keeps the mutant honest: it deletes
+    the block a reader would see removed, whatever sentence the lane later rewrites inside it.
+    """
+    return "\n\n".join(b for b in text.split("\n\n") if anchor not in b)
 
 
 def fmt_bad_removal(files, value):
@@ -749,6 +992,13 @@ def main(argv):
                  len(INV.get("figures", []))))
     else:
         print("inventory   absent: name and figure inventories not graded, routes still declared")
+    live = opensi_clone_read(facts["opensi"]["record"])
+    if live and "error" not in live:
+        print("opensi      record re-read from the platform clone: %s bytes, SHA-256 %s"
+              % (live["bytes"], live["digest"]))
+    else:
+        print("opensi      no clone at ../opensi-repo: the placement and its figures are graded, "
+              "the live record read did not run")
     print("%s  %d findings over %d cells, tree %s"
           % ("PASS" if bad == 0 else "FAIL", bad, len(CELLS),
              ", ".join("%s %s" % (r, sha(files[r].encode())[:16]) for r in sorted(files))))

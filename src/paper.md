@@ -238,6 +238,15 @@ and a mirror constant above threshold. A credential that pays for uptime alone w
 nothing that the framework recognises as cognition, so the mint rule is defined against the same
 condition set, and slashing is defined against dissonance rather than against downtime.
 
+The estate's platform designation sits above these records. It is designated in
+[{{OPENSI_REPO}}]({{L:opensi_repo}}), whose [{{OPENSI_REC_PATH}}]({{L:opensi_designation}}) is pinned to
+commit {{OPENSI_REC_COMMIT}} at {{OPENSI_REC_BYTES}} bytes with SHA-256 `{{OPENSI_REC_SHA}}`,
+designated {{OPENSI_DATE}}. That record names a substrate class: a substrate is in it on the conditions
+stated beside it, each carrying a status of its own. The same record is served as pages by the
+[{{OPENSI_SPACE}}]({{L:opensi_space}}) Space, read at the [record index]({{L:opensi_index}}) and the
+[condition summary]({{L:opensi_conditions}}). The relation of this paper to that record:
+{{OPENSI_RELATION}}. {{OPENSI_BOUNDARY_STATUS}} {{OPENSI_BOUNDARY_LABELS}} {{OPENSI_BOUNDARY_RHYTHM}}
+
 ## 9. The relationship to Bitcoin
 
 There is no peg. AevCoin is not backed by Bitcoin, not wrapped from Bitcoin, and not redeemable

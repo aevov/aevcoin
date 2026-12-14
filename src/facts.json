@@ -197,6 +197,10 @@
     "web4_paper": "https://github.com/aevov/Aevov-Web3/blob/master/AEVOV-WEB4-ARCHITECTURE-PAPER.md",
     "aevcoin_repo": "https://github.com/aevov/aevcoin",
     "aevcoin_space": "https://huggingface.co/spaces/wpwakanda/aevcoin",
+    "opensi_repo": "https://github.com/aevov/opensi",
+    "opensi_space": "https://huggingface.co/spaces/wpwakanda/opensi",
+    "opensi_index": "https://wpwakanda-opensi.static.hf.space/index.html",
+    "opensi_conditions": "https://wpwakanda-opensi.static.hf.space/conditions.html",
     "laws_space": "https://huggingface.co/spaces/wpwakanda/laws-of-sentience",
     "auf_library_space": "https://huggingface.co/spaces/wpwakanda/auf-library",
     "typesafety_space": "https://huggingface.co/spaces/wpwakanda/quantum-typesafety",
@@ -454,6 +458,31 @@
       "sections_theoretical": 2
     }
   },
+  "opensi": {
+    "platform": "Open SI",
+    "role": "the platform designation of the estate",
+    "repo": "aevov/opensi",
+    "space": "wpwakanda/opensi",
+    "date_utc": "2026-12-14",
+    "host": "wpwakanda-opensi.static.hf.space",
+    "labels_read": 7,
+    "login_taken": "the GitHub login `opensi` (an organisation created 2020-03-10)",
+    "profile_taken": "the Hub profile of the same name",
+    "record": {
+      "path": "DESIGNATION.md",
+      "commit": "ec442ce2111a04d607ee997af6a224718d6d098e",
+      "bytes": 3901,
+      "digest": "8c131ce544d0ce36a6770ad023556a11e17b3d652fba2472f3130a9f7d55f421"
+    },
+    "qns_repo": "aevov/qns-specification",
+    "qns_route": "https://github.com/aevov/qns-specification",
+    "relation": "the coin's designation and its identity records sit on the substrate class Open SI names, so the cryptographic and economic claims are stated against substrate conditions rather than against the phrase; the naming runs one way, this record states no condition of that class, and no verdict in its status table is read from the designation",
+    "boundaries": [
+      "The designation record publishes a definition with a status on every row rather than an exclusion, so the general, commercial and political use of the words by others is not contested there.",
+      "The estate holds none of the {labels} conventional domain labels the record reads, and all {labels} resolve to third parties; {login} and {profile} are both taken. That is not a statement that the name is absent from the domain system: the same inventory states that `.quantum` and `.q` carry no delegation in the root, so the absence of `opensi.quantum` from the domain system is a property of those top-level labels and not of the string `opensi`, and that the ask for `opensi.q` at the resolve route returned no connection, so no answer was returned to grade. The route this estate does use runs through the Quantum Name Service, specified in [{qns}]({qns_route}), which a conventional browser does not resolve without the estate's extension or native browser.",
+      "The pages named above carry an original rhythm and colour arrangement of the designation record's own status column: no lyric, melody, recording, artist's name or likeness appears in them, and nothing in this record implies that any performer or rights holder is involved with this estate."
+    ]
+  },
   "framework": {
     "resonance_age_from": 2026,
     "resonance_age_to": 2028,
@@ -522,6 +551,11 @@
       "group": "Framework repositories",
       "label": "bitcoin-node",
       "url": "bitcoin_node"
+    },
+    {
+      "group": "Framework repositories",
+      "label": "opensi",
+      "url": "opensi_repo"
     },
     {
       "group": "Code read for this paper",

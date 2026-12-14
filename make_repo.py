@@ -23,14 +23,31 @@ L = dict(facts["links"])
 L["quantum_lattice_crypto"] = L["qnc"]
 L["bic_node"] = L["bitcoin_node"]
 
+# The platform designation is cited by a route pinned to the object it reads, so the blob route is
+# built from the recorded commit here: a pin that moved moves the route, and no sentence carries a
+# commit sha typed apart from the record it names.
+OS = facts["opensi"]
+OS_REC = OS["record"]
+L["opensi_designation"] = (
+    f"https://github.com/{OS['repo']}/blob/{OS_REC['commit']}/{OS_REC['path']}")
+
 YEAR_DAYS = 365.25
 YEAR = D["date_utc"].split("-")[0]
 MONTHS = {1: "jan", 2: "feb", 3: "mar", 4: "apr", 5: "may", 6: "jun",
           7: "jul", 8: "aug", 9: "sep", 10: "oct", 11: "nov", 12: "dec"}
+MONTHS_LONG = {1: "January", 2: "February", 3: "March", 4: "April", 5: "May", 6: "June",
+               7: "July", 8: "August", 9: "September", 10: "October", 11: "November",
+               12: "December"}
 
 
 def n(x):
     return f"{x:,}"
+
+
+def long_date(iso):
+    """An ISO date from facts, printed in the day-month-year form the estate's dated rows use."""
+    y, mo, da = (int(x) for x in iso.split("-"))
+    return f"{da} {MONTHS_LONG[mo]} {y}"
 
 
 def q(x):
@@ -130,6 +147,23 @@ assert re.fullmatch(r"[0-9a-f]{40}", CSR_REC["commit"]), "csr record commit is n
 # the date its identity was designated.
 assert D["revised_utc"] >= D["date_utc"], "revision date precedes the designation date"
 assert CSR_REC["read"].startswith(D["revised_utc"]), "the record read stamp is not the revision date"
+# The platform record is cited by a pinned route, so the two figures that make the pin checkable are
+# graded by shape before either reaches a sentence: a short sha is not a pin and a truncated digest is
+# not a digest. The byte count is printed as a thousands-separated number, so it has to be an integer.
+assert re.fullmatch(r"[0-9a-f]{40}", OS_REC["commit"]), "opensi record commit is not a full id"
+assert re.fullmatch(r"[0-9a-f]{64}", OS_REC["digest"]), "opensi record digest is not a full sha256"
+assert isinstance(OS_REC["bytes"], int) and OS_REC["bytes"] > 0, "opensi record byte count is not a count"
+assert OS["date_utc"] >= D["date_utc"], "the platform designation predates this designation"
+assert re.fullmatch(r"[a-z0-9.-]+", OS["host"]), "opensi page host is not a hostname"
+# Each boundary sentence is a template filled from the same record it describes, so a label count that
+# stopped matching its inventory is a build failure rather than a stale sentence.
+BOUNDARIES = [b.format(labels=n(OS["labels_read"]), login=OS["login_taken"],
+                       profile=OS["profile_taken"], qns=OS["qns_repo"],
+                       qns_route=OS["qns_route"]) for b in OS["boundaries"]]
+assert "{" not in "".join(BOUNDARIES), "an opensi boundary sentence kept an unfilled placeholder"
+# Both surfaces print the same three bound sentences, so a record that dropped one is a build failure
+# here rather than a placement that reads short after publication.
+assert len(BOUNDARIES) == 3, f"the opensi placement expects 3 bound sentences, facts carries {len(BOUNDARIES)}"
 
 CAP_CHECK = (
     f"sum over k of {n(V['halving_epochs'])} epochs × {n(V['epoch_pool_aev'])} AEV ÷ 2^k "
@@ -451,6 +485,21 @@ SCALARS = {
     "CSR_REC_SECTIONS": str(CSR_REC["sections"]),
     "CSR_REC_SPECIFIED": str(CSR_REC["sections_specified"]),
     "CSR_REC_THEORETICAL": str(CSR_REC["sections_theoretical"]),
+    "OPENSI": OS["platform"],
+    "OPENSI_ROLE": OS["role"],
+    "OPENSI_REPO": OS["repo"],
+    "OPENSI_SPACE": OS["space"],
+    "OPENSI_DATE": long_date(OS["date_utc"]),
+    "OPENSI_REC_PATH": OS_REC["path"],
+    "OPENSI_REC_COMMIT": OS_REC["commit"],
+    "OPENSI_REC_COMMIT_SHORT": OS_REC["commit"][:7],
+    "OPENSI_REC_BYTES": n(OS_REC["bytes"]),
+    "OPENSI_REC_SHA": OS_REC["digest"],
+    "OPENSI_LABELS": n(OS["labels_read"]),
+    "OPENSI_RELATION": OS["relation"],
+    "OPENSI_BOUNDARY_STATUS": BOUNDARIES[0],
+    "OPENSI_BOUNDARY_LABELS": BOUNDARIES[1],
+    "OPENSI_BOUNDARY_RHYTHM": BOUNDARIES[2],
     "SIG_A": C["sig_a"],
     "SIG_B": C["sig_b"],
     "A_SIG_B": article(C["sig_b"]),
@@ -565,6 +614,15 @@ def readme():
         "",
         "## Relationship to the rest of the estate",
         "",
+        "- Platform designation naming the substrate class this record's claims are stated against: "
+        f"[{OS['repo']}]({L['opensi_repo']}), whose [{OS_REC['path']}]({L['opensi_designation']}) is "
+        f"pinned to commit `{OS_REC['commit']}` at {OS_REC['bytes']:,} bytes with SHA-256 "
+        f"`{OS_REC['digest']}`, designated {long_date(OS['date_utc'])}; the same record served as "
+        f"pages by [{OS['space']}]({L['opensi_space']}) at "
+        f"[the record index]({L['opensi_index']}) and "
+        f"[the condition summary]({L['opensi_conditions']}). "
+        f"The relation of this record to it: {OS['relation']}. "
+        f"{BOUNDARIES[0]} {BOUNDARIES[1]} {BOUNDARIES[2]}",
         f"- Framework spine: [{L['auf_papers'].rsplit('/', 1)[-1]}]({L['auf_papers']}) and "
         f"[afolabi-unified-framework]({L['unified_framework']}).",
         f"- Condition set whose SEC-1 states the 𝕄 the mint rule reads: "

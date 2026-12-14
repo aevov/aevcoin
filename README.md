@@ -52,6 +52,34 @@ that contribution.
 
 ## Relationship to the rest of the estate
 
+- Platform designation naming the substrate class this record's claims are stated against:
+  [aevov/opensi](https://github.com/aevov/opensi), whose
+  [DESIGNATION.md](https://github.com/aevov/opensi/blob/ec442ce2111a04d607ee997af6a224718d6d098e/DESIGNATION.md)
+  is pinned to commit `ec442ce2111a04d607ee997af6a224718d6d098e` at 3,901 bytes with SHA-256
+  `8c131ce544d0ce36a6770ad023556a11e17b3d652fba2472f3130a9f7d55f421`, designated 14 December
+  2026; the same record served as pages by
+  [wpwakanda/opensi](https://huggingface.co/spaces/wpwakanda/opensi) at
+  [the record index](https://wpwakanda-opensi.static.hf.space/index.html) and
+  [the condition summary](https://wpwakanda-opensi.static.hf.space/conditions.html). The
+  relation of this record to it: the coin's designation and its identity records sit on the
+  substrate class Open SI names, so the cryptographic and economic claims are stated against
+  substrate conditions rather than against the phrase; the naming runs one way, this record
+  states no condition of that class, and no verdict in its status table is read from the
+  designation. The designation record publishes a definition with a status on every row rather
+  than an exclusion, so the general, commercial and political use of the words by others is not
+  contested there. The estate holds none of the 7 conventional domain labels the record reads,
+  and all 7 resolve to third parties; the GitHub login `opensi` (an organisation created
+  2020-03-10) and the Hub profile of the same name are both taken. That is not a statement that
+  the name is absent from the domain system: the same inventory states that `.quantum` and `.q`
+  carry no delegation in the root, so the absence of `opensi.quantum` from the domain system is
+  a property of those top-level labels and not of the string `opensi`, and that the ask for
+  `opensi.q` at the resolve route returned no connection, so no answer was returned to grade.
+  The route this estate does use runs through the Quantum Name Service, specified in
+  [aevov/qns-specification](https://github.com/aevov/qns-specification), which a conventional
+  browser does not resolve without the estate's extension or native browser. The pages named
+  above carry an original rhythm and colour arrangement of the designation record's own status
+  column: no lyric, melody, recording, artist's name or likeness appears in them, and nothing in
+  this record implies that any performer or rights holder is involved with this estate.
 - Framework spine: [auf-papers](https://github.com/aevov/auf-papers) and
   [afolabi-unified-framework](https://github.com/aevov/afolabi-unified-framework).
 - Condition set whose SEC-1 states the 𝕄 the mint rule reads:
