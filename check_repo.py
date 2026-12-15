@@ -555,6 +555,11 @@ def opensi_clone_read(rec):
 
     None when this host carries no clone, which is the case in a fresh clone of this repository: the
     read is then named as not run by main() rather than counted as a zero it did not produce.
+
+    The tip is read beside the writer commit because they answer different questions. The citation is of
+    one file, so the commit it must name is the one that wrote that file, and the platform repository is
+    committed to for other files besides it. A pin equal to the tip is therefore not evidence that the
+    citation is current; it is evidence that the pin was taken from the head.
     """
     # This lane sits at scratch/aevcoin-repo/repo and the platform clone at scratch/opensi-repo, so the
     # relative depth is a property of where the tree was checked out and not of the read. Each candidate is
@@ -569,6 +574,7 @@ def opensi_clone_read(rec):
         return None
     out = {}
     for key, args in (("tip", ["rev-parse", "HEAD"]),
+                      ("writer", ["log", "-1", "--format=%H", "--", rec["path"]]),
                       ("blob", ["show", "%s:%s" % (rec["commit"], rec["path"])])):
         try:
             r = subprocess.run(["git", "-C", clone] + args, capture_output=True, timeout=60)
@@ -578,6 +584,7 @@ def opensi_clone_read(rec):
             return {"error": f"{key} read exited {r.returncode}"}
         out[key] = r.stdout
     return {"tip": out["tip"].decode().strip(),
+            "writer": out["writer"].decode().strip(),
             "bytes": len(out["blob"]),
             "digest": sha(out["blob"])}
 
@@ -648,9 +655,10 @@ def cell_OPENSI(files, facts, opts):
     if live and "error" in live:
         bad.append(f"opensi record drift: {live['error']}")
     if live and "error" not in live:
-        if live["tip"] != rec["commit"]:
-            bad.append(f"opensi record drift: the platform clone's tip {live['tip'][:12]} is not the "
-                       f"pinned commit {rec['commit'][:12]}, so the cited record has moved")
+        if live["writer"] != rec["commit"]:
+            bad.append(f"opensi record drift: {rec['path']}'s writer commit in the platform clone is "
+                       f"{live['writer'][:12]} and its tip is {live['tip'][:12]}, but the record pins "
+                       f"{rec['commit'][:12]}, so the citation names a commit that did not write the file it routes")
         if live["bytes"] != rec["bytes"]:
             bad.append(f"opensi record drift: {rec['path']} at the pinned commit is {live['bytes']} "
                        f"bytes, the tree prints {rec['bytes']:,}")
@@ -874,6 +882,18 @@ def selftest():
                                              os_rec["commit"][:-1] + ("1" if os_rec["commit"][-1] != "1"
                                                                       else "2"))),
                       "figure commit is not the recorded value"))
+    # The platform repository is committed to for files other than the cited one, so its tip is a commit this
+    # record's citation must not name. This row moves the recorded pin to that tip and requires the drift cell to
+    # say so; it aborts instead of running when the two commits are the same, because then it would retype nothing.
+    os_live = opensi_clone_read(os_rec)
+    if os_live and "error" not in os_live:
+        if os_live["tip"] == os_rec["commit"]:
+            raise SystemExit("the platform clone's tip is the pinned commit %s, so the row below retypes nothing and "
+                             "grades nothing" % os_rec["commit"][:12])
+        head_facts = json.loads(json.dumps(facts))
+        head_facts["opensi"]["record"]["commit"] = os_live["tip"]
+        checks.append(mut("opensi record pinned at the clone's tip", "OPENSI", files,
+                          "did not write the file it routes", mutated_facts=head_facts))
     checks.append(mut("hub page route planted", "OPENSI",
                       cp("README.md", lambda t: t.replace(
                           "## What this repository does not contain",

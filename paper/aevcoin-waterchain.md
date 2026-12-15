@@ -298,9 +298,9 @@ condition set, and slashing is defined against dissonance rather than against do
 
 The estate's platform designation sits above these records. It is designated in
 [aevov/opensi](https://github.com/aevov/opensi), whose
-[DESIGNATION.md](https://github.com/aevov/opensi/blob/ec442ce2111a04d607ee997af6a224718d6d098e/DESIGNATION.md)
-is pinned to commit ec442ce2111a04d607ee997af6a224718d6d098e at 3,901 bytes with SHA-256
-`8c131ce544d0ce36a6770ad023556a11e17b3d652fba2472f3130a9f7d55f421`, designated 14 December 2026.
+[DESIGNATION.md](https://github.com/aevov/opensi/blob/aa7a1563f2d8d1ef77b25a49697bbaef4a5813d5/DESIGNATION.md)
+is pinned to commit aa7a1563f2d8d1ef77b25a49697bbaef4a5813d5 at 8,681 bytes with SHA-256
+`4729526054c47d4c81049bf98a242c8a1951a60fdf3ca863ce7be3954190a7d7`, designated 14 December 2026.
 That record names a substrate class: a substrate is in it on the conditions stated beside it,
 each carrying a status of its own. The same record is served as pages by the
 [wpwakanda/opensi](https://huggingface.co/spaces/wpwakanda/opensi) Space, read at the
