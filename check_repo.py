@@ -822,6 +822,14 @@ def selftest():
         return re.sub(r"\s+".join(re.escape(w) for w in old.split()), new, t, count=1)
 
     print("selftest: each mutant must be named by the cell that grades it")
+    c = facts["canonical"]
+    v = recompute(c)
+    # Read from the record, not typed: a typed figure stops matching the bytes once the record reaches it.
+    cap_fmt = f"{c['cap_aev']:,}"
+    sub_fmt = fmt(c["epoch_pool_aev"] / 2)
+    sub_edited_fmt = fmt(c["epoch_pool_aev"] / 2 - 1)
+    dust_fmt = f"{v['rem']:,} blocks per epoch carry {v['per_block'] + 1:,}"
+    dust_edited_fmt = f"{v['rem'] + 1:,} blocks per epoch carry {v['per_block'] + 1:,}"
     checks = []
 
     f2 = dict(files); f2["README.md"] += "\n{{LEFTOVER}}\n"
@@ -830,11 +838,11 @@ def selftest():
                       fmt_bad_removal(files, recompute(facts["canonical"])["cap_base"]),
                       "not printed"))
     checks.append(mut("subsidy cell edited", "SUMS",
-                      cp("EMISSION.md", lambda t: t.replace("| 25,000 |", "| 24,000 |", 1)),
+                      cp("EMISSION.md", lambda t: t.replace(f"| {sub_fmt} |",
+                                                            f"| {sub_edited_fmt} |", 1)),
                       "subsidy"))
     checks.append(mut("dust split edited", "DIVISION",
-                      cp("EMISSION.md", lambda t: t.replace("75,200 blocks per epoch carry 496,032",
-                                                             "75,201 blocks per epoch carry 496,032")),
+                      cp("EMISSION.md", lambda t: t.replace(dust_fmt, dust_edited_fmt)),
                       "dust split"))
     checks.append(mut("undeclared route added", "PRIVATE",
                       cp("README.md", lambda t: t + "\nMirror at "
@@ -863,7 +871,7 @@ def selftest():
                       cp("SUPERSEDED.md", lambda t: t.replace("| DRAFT-AVC |", "| DRAFT|AVC |", 1)),
                       "disagree"))
     checks.append(mut("superseded row field lost", "RECORDS",
-                      cp("SUPERSEDED.md", lambda t: t.replace("1,000,000,000 AEV fixed", "X AEV")),
+                      cp("SUPERSEDED.md", lambda t: t.replace(facts["superseded"][0]["supply"], "X AEV")),
                       "lost its"))
     os_anchor = "github.com/aevov/opensi/blob/"
     os_rec = facts["opensi"]["record"]
@@ -946,7 +954,7 @@ def selftest():
                          lambda t: t.replace(facts["designation"]["revised_utc"], "2026-12-11")),
                       "ceiling date"))
     checks.append(mut("figure loses the cap", "FIGURE",
-                      cp("figures/layer-map.svg", lambda t: t.replace("21,000,000", "21,000,00")),
+                      cp("figures/layer-map.svg", lambda t: t.replace(cap_fmt, "0")),
                       "does not carry"))
     checks.append(mut("published bytes edited", "REGEN",
                       cp("README.md", lambda t: t + "\nhand edit\n"),
